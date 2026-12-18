@@ -36,5 +36,16 @@ classdef Solver
             [A, B] = eqSys.toMatrix();
             phi = (A \ B)';
         end
+
+        function err = checkConvergence(T_new, T_old, iter)
+            % Oblicza maksymalną zmianę między iteracjami i wypisuje postęp.
+            % T     - obiekt klasy Field
+            % T_old - wektor wartości z poprzedniej iteracji (T_old = T.values)
+            % iter  - numer bieżącej iteracji
+
+            err = max(abs(T_new - T_old));
+            fprintf('Iteracja %2d: błąd = %.3e K, min(T) = %10.2f K\n', ...
+                iter, err, min(T_new));
+        end
     end
 end
